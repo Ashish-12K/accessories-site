@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { db } from "../firebase";
 import { collection, getDocs } from "firebase/firestore";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import ContactSection from "../components/ContactSection";
+import { useLayoutEffect } from "react";
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -19,6 +20,20 @@ export default function Home() {
     fetchProducts();
   }, []);
 
+  // 🔥 Restore Scroll After Products Load
+  useLayoutEffect(() => {
+  const savedScroll = sessionStorage.getItem("homeScroll");
+
+  if (savedScroll && products.length > 0) {
+    window.scrollTo(0, parseInt(savedScroll));
+  }
+}, [products]);
+
+  const handleProductClick = (id) => {
+    sessionStorage.setItem("homeScroll", window.scrollY);
+    navigate(`/product/${id}`);
+  };
+
   const handleWhatsApp = (product) => {
     const message = encodeURIComponent(
       `Hi, I want to order:\n\n${product.name}\nCategory: ${product.category}\nPrice: ₹${product.price}`
@@ -27,11 +42,10 @@ export default function Home() {
     window.open(`https://wa.me/91YOURNUMBER?text=${message}`, "_blank");
   };
 
-  const categories = ["Keychains", "Hats", "Frames", "Bracelets"];
+  const categories = ["Frames", "Hats", "Keychains", "Bracelets"];
 
   return (
     <div className="bg-white text-gray-800">
-
       <Navbar search={search} setSearch={setSearch} />
 
       {/* Hero Section */}
@@ -57,8 +71,6 @@ export default function Home() {
         </h2>
         <p className="max-w-2xl mx-auto text-gray-500 leading-relaxed text-sm md:text-base">
           Discover premium accessories crafted with elegance and modern style.
-          Each piece is thoughtfully designed to complement your everyday look while adding a subtle statement of personality.
-          Find the perfect accessory that reflects your style and completes your outfit effortlessly with best designs.
         </p>
       </section>
 
@@ -86,24 +98,26 @@ export default function Home() {
                   <div key={product.id} className="group text-center">
 
                     {/* Clickable Image */}
-                    <Link to={`/product/${product.id}`}>
-                      <div className="overflow-hidden cursor-pointer">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-56 md:h-96 object-cover transition duration-700 group-hover:scale-105"
-                        />
-                      </div>
-                    </Link>
+                    <div
+                      onClick={() => handleProductClick(product.id)}
+                      className="overflow-hidden cursor-pointer"
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-56 md:h-96 object-cover transition duration-700 group-hover:scale-105"
+                      />
+                    </div>
 
                     <div className="mt-4 md:mt-6">
 
                       {/* Clickable Title */}
-                      <Link to={`/product/${product.id}`}>
-                        <h3 className="text-sm md:text-lg tracking-wide mb-2 hover:underline">
-                          {product.name}
-                        </h3>
-                      </Link>
+                      <h3
+                        onClick={() => handleProductClick(product.id)}
+                        className="text-sm md:text-lg tracking-wide mb-2 hover:underline cursor-pointer"
+                      >
+                        {product.name}
+                      </h3>
 
                       <p className="text-gray-500 mb-3 md:mb-4 text-sm md:text-base">
                         ₹{product.price}
@@ -116,7 +130,6 @@ export default function Home() {
                         BUY NOW
                       </button>
                     </div>
-
                   </div>
                 ))}
               </div>
@@ -137,7 +150,7 @@ export default function Home() {
         })}
       </div>
 
-        <ContactSection />
+      <ContactSection />
     </div>
   );
 }

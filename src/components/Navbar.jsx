@@ -1,19 +1,26 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function Navbar({ search, setSearch }) {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <>
       <header className="w-full bg-white shadow-sm">
         <div className="flex justify-between items-center px-6 md:px-16 py-4 md:py-6 text-gray-800">
 
-          <Link to="/">
-            <h1 className="tracking-[0.4em] text-sm md:text-lg font-light">
+          {/* <Link to="/"> */}
+            <h1 onClick={() => {
+                sessionStorage.removeItem("homeScroll"); // clear saved scroll
+                window.scrollTo(0, 0); // force top
+                navigate("/");
+              }}
+              className="tracking-[0.4em] text-sm md:text-lg font-light cursor-pointer">
               ACCESSORIES STUDIO
             </h1>
-          </Link>
+          {/* </Link> */}
 
           {/* Desktop Search */}
           <div className="hidden md:flex w-1/3 justify-center">
