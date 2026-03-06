@@ -88,7 +88,7 @@ export default function Home() {
           const limitedProducts = filteredProducts.slice(0, 6);
 
           return (
-            <section key={cat} className="px-4 md:px-20 pb-16 md:pb-24">
+            <section key={cat} className="px-4 md:px-4 pb-16 md:pb-24">
               <h2 className="text-2xl md:text-3xl tracking-[0.3em] font-light mb-8 md:mb-12 text-center">
                 {cat}
               </h2>
@@ -100,16 +100,16 @@ export default function Home() {
                     {/* Clickable Image */}
                     <div
                       onClick={() => handleProductClick(product.id)}
-                      className="overflow-hidden cursor-pointer"
+                      className="overflow-hidden rounded-xl cursor-pointer"
                     >
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="w-full h-56 md:h-96 object-cover transition duration-700 group-hover:scale-105"
+                        className="w-full h-48 md:h-96 object-cover transition duration-700 group-hover:scale-105"
                       />
                     </div>
 
-                    <div className="mt-4 md:mt-6">
+                    <div className="mt-4 md:mt-4">
 
                       {/* Clickable Title */}
                       <h3
